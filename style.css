@@ -1,0 +1,187 @@
+/* Custom System Architecture Variables */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --panel-bg: rgba(255, 255, 255, 0.04);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-glow: linear-gradient(90deg, #38bdf8, #818cf8);
+    --card-hover-border: rgba(56, 189, 248, 0.4);
+    --nav-blur: blur(12px);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    --panel-bg: rgba(255, 255, 255, 0.65);
+    --panel-border: rgba(15, 23, 42, 0.08);
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --accent-glow: linear-gradient(90deg, #0284c7, #4f46e5);
+    --card-hover-border: rgba(79, 70, 229, 0.4);
+    --shadow-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Base Level Resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Structural Base Utility */
+.glass {
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 8px 32px 0 var(--shadow-color);
+}
+
+.gradient-text {
+    background: var(--accent-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Loading Core Layout */
+.loader-container {
+    position: fixed;
+    top:0; left:0; width:100vw; height:100vh;
+    background: #0f172a; z-index: 9999;
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.loader-container.hidden { opacity: 0; visibility: hidden; }
+.spinner {
+    width: 50px; height: 50px;
+    border: 5px solid rgba(255,255,255,0.1);
+    border-top: 5px solid #38bdf8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Global Navigation */
+.navbar {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%; background: var(--panel-bg);
+    backdrop-filter: var(--nav-blur); -webkit-backdrop-filter: var(--nav-blur);
+    border-bottom: 1px solid var(--panel-border);
+}
+.nav-logo { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; }
+.nav-links a.active, .nav-links a:hover { color: var(--text-primary); }
+.theme-btn { background: none; border: none; color: var(--text-primary); cursor: pointer; font-size: 1.2rem; }
+
+/* Structural Content Organizers */
+.grid-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; padding: 4rem 5%;
+}
+.card {
+    padding: 2.5rem; border-radius: 16px;
+    transform: translateY(0); transition: transform 0.3s, border-color 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--card-hover-border);
+}
+
+/* Page Specific Blocks */
+.hero, .about-hero {
+    min-height: 75vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 0 1rem; margin-top: 60px;
+}
+.hero-content { max-width: 750px; padding: 3.5rem; border-radius: 24px; }
+.hero-content h1 { font-size: 3rem; margin-bottom: 1.2rem; line-height: 1.2; }
+.hero-content p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem; }
+
+.btn-primary {
+    display: inline-block; padding: 0.8rem 2rem; border-radius: 50px;
+    background: var(--accent-glow); color: #fff; text-decoration: none;
+    font-weight: 600; box-shadow: 0 4px 15px rgba(129, 140, 248, 0.4);
+}
+
+/* Counters Design Module */
+.counters-section {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; padding: 2rem 5%;
+}
+.counter-card { padding: 1.5rem 3rem; text-align: center; border-radius: 12px; min-width: 200px; }
+.counter-card h2 { font-size: 2.5rem; margin-bottom: 0.5rem; background: var(--accent-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Section Management Typography */
+.section-title { text-align: center; font-size: 2.2rem; margin-top: 4rem; }
+.feature-icon { font-size: 2.5rem; margin-bottom: 1rem; color: #38bdf8; }
+
+/* Accordion Engine Components */
+.faq-container { max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+.faq-item { border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
+.faq-question { padding: 1.2rem; cursor: pointer; display: flex; justify-content: space-between; font-weight: 600; }
+.faq-answer { max-height: 0; overflow: hidden; padding: 0 1.2rem; color: var(--text-muted); transition: max-height 0.3s ease, padding 0.3s ease; }
+.faq-item.open .faq-answer { max-height: 150px; padding: 1.2rem; }
+
+/* Contact Interface & Input Field Specifications */
+.contact-section { display: flex; justify-content: center; padding: 6rem 1rem 4rem 1rem; }
+.contact-wrapper { width: 100%; max-width: 600px; padding: 3rem; border-radius: 16px; }
+.input-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+.input-group label { margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+.input-group input, .input-group textarea {
+    padding: 0.8rem; background: rgba(0,0,0,0.1); border: 1px solid var(--panel-border);
+    border-radius: 8px; color: var(--text-primary); outline: none;
+}
+.error-msg { color: #f87171; font-size: 0.8rem; margin-top: 0.4rem; display: none; }
+.btn-submit {
+    width: 100%; padding: 0.9rem; border: none; border-radius: 8px;
+    background: var(--accent-glow); color: #fff; font-weight: 600; cursor: pointer;
+}
+.success-alert { background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; padding: 1rem; border-radius: 8px; margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.hidden { display: none !important; }
+
+/* Career Search Filtering Controls Layout */
+.explorer-header { text-align: center; padding-top: 6rem; }
+.controls-container {
+    max-width: 800px; margin: 2rem auto; padding: 1.5rem; border-radius: 12px;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.search-box { flex: 2; position: relative; min-width: 250px; }
+.search-box input {
+    width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem; background: rgba(0,0,0,0.1);
+    border: 1px solid var(--panel-border); border-radius: 8px; color: var(--text-primary); outline: none;
+}
+.search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.filter-box select {
+    padding: 0.8rem 1.5rem; background: var(--panel-bg); color: var(--text-primary);
+    border: 1px solid var(--panel-border); border-radius: 8px; outline: none; cursor: pointer;
+}
+
+/* About Section Assets */
+.avatar-placeholder { width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2rem; margin-bottom: 1rem; color: #38bdf8;}
+
+/* Core Button and Utility Operations */
+.scroll-btn {
+    position: fixed; bottom: 2rem; right: 2rem; width: 45px; height: 45px;
+    border-radius: 50%; background: var(--accent-glow); border: none; color: white;
+    cursor: pointer; display: none; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 99;
+}
+footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid var(--panel-border); margin-top: 4rem;}
+.socials { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+.socials a { color: var(--text-muted); font-size: 1.3rem; }
+
+/* Responsive System Layout Overrides */
+@media(max-width: 768px) {
+    .nav-links { display: none; } /* Simplified execution approach for structural brevity */
+    .hero-content h1 { font-size: 2rem; }
+    .controls-container { flex-direction: column; }
+}
